@@ -1,5 +1,5 @@
 import { memo, useState, useRef, useMemo, useEffect } from 'react'
-import { View, AppState } from 'react-native'
+import { View, AppState, ImageBackground } from 'react-native'
 
 import Header from './components/Header'
 // import Aside from './components/Aside'
@@ -11,7 +11,8 @@ import Lyric from './Lyric'
 import { screenkeepAwake, screenUnkeepAwake } from '@/utils/nativeModules/utils'
 import commonState, { type InitState as CommonState } from '@/store/common/state'
 import { createStyle } from '@/utils/tools'
-// import { useTheme } from '@/store/theme/hook'
+import { useTheme } from '@/store/theme/hook'
+import { usePlayerMusicInfo } from '@/store/player/hook'
 
 const LyricPage = ({ activeIndex }: { activeIndex: number }) => {
   const initedRef = useRef(false)
@@ -29,7 +30,8 @@ const LyricPage = ({ activeIndex }: { activeIndex: number }) => {
 
 // global.iskeep = false
 export default memo(({ componentId }: { componentId: string }) => {
-  // const theme = useTheme()
+  const theme = useTheme()
+  const musicInfo = usePlayerMusicInfo()
   const [pageIndex, setPageIndex] = useState(0)
   const showLyricRef = useRef(false)
 
@@ -71,7 +73,8 @@ export default memo(({ componentId }: { componentId: string }) => {
   }, [])
 
   return (
-    <>
+    <View style={{ ...styles.screen, backgroundColor: theme['c-content-background'] }}>
+      {musicInfo.pic ? <ImageBackground source={{ uri: musicInfo.pic }} blurRadius={48} style={styles.backdrop} /> : null}
       <Header />
       <View style={styles.container}>
         <PagerView
@@ -92,11 +95,23 @@ export default memo(({ componentId }: { componentId: string }) => {
         </View> */}
         <Player />
       </View>
-    </>
+    </View>
   )
 })
 
 const styles = createStyle({
+  screen: {
+    flex: 1,
+    overflow: 'hidden',
+  },
+  backdrop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    opacity: 0.18,
+  },
   container: {
     flex: 1,
     flexDirection: 'column',
