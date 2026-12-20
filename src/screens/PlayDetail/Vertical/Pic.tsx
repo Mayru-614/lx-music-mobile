@@ -34,6 +34,7 @@ export default ({ componentId }: { componentId: string }) => {
       width: imgWidth,
       height: imgWidth,
       borderRadius: 20,
+      overflow: 'hidden',
     }
   }, [statusBarHeight, winHeight, winWidth])
 
