@@ -42,7 +42,7 @@ export default memo(({ isHome = false }: { isHome?: boolean }) => {
 
 const styles = createStyle({
   container: {
-    width: '100%',
+    width: '96%',
     // height: 100,
     // paddingTop: progressContentPadding,
     // marginTop: -progressContentPadding,
@@ -50,7 +50,7 @@ const styles = createStyle({
     // borderTopWidth: BorderWidths.normal2,
     paddingVertical: 8,
     paddingLeft: 8,
-    marginHorizontal: 10,
+    marginHorizontal: '2%',
     marginBottom: 8,
     borderRadius: 16,
     borderWidth: 1,
