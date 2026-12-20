@@ -24,7 +24,7 @@ const headerComponents: Partial<Record<CommonState['navActiveId'], React.ReactNo
 //   const id = useNavActiveId()
 //   const t = useI18n()
 
-//   return <Text style={styles.leftTitle} size={18}>{t(id)}</Text>
+//   return <Text style={styles.leftTitle} size={22}>{t(id)}</Text>
 // }
 const LeftHeader = () => {
   const theme = useTheme()
@@ -44,7 +44,7 @@ const LeftHeader = () => {
     }}>
       <View style={styles.left}>
         <TouchableOpacity style={styles.btn} onPress={openMenu}>
-          <Icon color={theme['c-font']} name="menu" size={18} />
+          <Icon color={theme['c-font']} name="menu" size={20} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.titleBtn} onPress={openMenu}>
           <Text style={styles.leftTitle} size={18}>{t(id)}</Text>
@@ -64,7 +64,7 @@ const LeftHeader = () => {
 //   const id = useNavActiveId()
 //   const t = useI18n()
 
-//   return <Text style={styles.rightTitle} size={18}>{t(id)}</Text>
+//   return <Text style={styles.rightTitle} size={22}>{t(id)}</Text>
 // }
 const RightHeader = () => {
   const theme = useTheme()
@@ -127,7 +127,7 @@ const styles = createStyle({
   left: {
     flex: 1,
     flexDirection: 'row',
-    paddingLeft: 5,
+    paddingLeft: 12,
     alignItems: 'center',
     height: '100%',
   },
@@ -146,12 +146,14 @@ const styles = createStyle({
     justifyContent: 'center',
   },
   leftTitle: {
-    paddingLeft: 14,
+    paddingLeft: 12,
     paddingRight: 16,
+    fontWeight: '700',
   },
   rightTitle: {
     paddingLeft: 16,
     paddingRight: 16,
+    fontWeight: "700",
   },
 })
 

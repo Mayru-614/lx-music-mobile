@@ -36,7 +36,7 @@ const TogglePlayBtn = ({ size }: { size: number }) => {
   const theme = useTheme()
   const isPlay = useIsPlay()
   return (
-    <TouchableOpacity style={{ ...styles.cotrolBtn, width: size, height: size }} activeOpacity={0.5} onPress={togglePlay}>
+    <TouchableOpacity style={{ ...styles.cotrolBtn, ...styles.mainControlBtn, width: size, height: size, borderRadius: size / 2 }} activeOpacity={0.5} onPress={togglePlay}>
       <Icon name={isPlay ? 'pause' : 'play'} color={theme['c-button-font']} rawSize={size * 0.7} />
     </TouchableOpacity>
   )
@@ -59,7 +59,7 @@ export default () => {
   return (
     <View style={containerStyle}>
       <PrevBtn size={size} />
-      <TogglePlayBtn size={size}/>
+      <TogglePlayBtn size={size * 1.16}/>
       <NextBtn size={size} />
     </View>
   )
@@ -76,6 +76,9 @@ const styles = createStyle({
     paddingHorizontal: '4%',
     paddingVertical: 22,
     // backgroundColor: 'rgba(0, 0, 0, .1)',
+  },
+  mainControlBtn: {
+    backgroundColor: 'rgba(128, 128, 128, 0.16)',
   },
   cotrolBtn: {
     justifyContent: 'center',
