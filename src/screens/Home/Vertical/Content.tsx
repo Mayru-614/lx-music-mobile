@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react'
+import { View } from 'react-native'
 // import { getWindowSise, onDimensionChange } from '@/utils/tools'
 import DrawerNav from './DrawerNav'
 import Header from './Header'
+import BottomTab from './BottomTab'
 import Main from './Main'
 import { useSettingValue } from '@/store/setting/hook'
 import { COMPONENT_IDS } from '@/config/constant'
@@ -43,8 +45,11 @@ const Content = () => {
       drawerPosition={drawerLayoutPosition}
       renderNavigationView={navigationView}
     >
-      <Header />
-      <Main />
+      <View style={{ flex: 1 }}>
+        <Header />
+        <Main />
+        <BottomTab />
+      </View>
       {/* <View style={styles.container}>
       </View> */}
     </DrawerLayoutFixed>
